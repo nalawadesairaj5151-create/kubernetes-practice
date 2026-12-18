@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: backend-pod
+  labels:
+    app: backend
+spec:
+  nodeSelector:
+    app: backend
+  containers:
+  - name: nginx
+    image: nginx:1.27
+    ports:
+    - containerPort: 8088

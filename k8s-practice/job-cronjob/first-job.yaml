@@ -1,0 +1,23 @@
+apiVersion: batch/v1
+kind: Job
+
+metadata:
+  name: first-job
+
+spec:
+  template:
+    metadata:
+      labels:
+        app: first-job
+
+    spec:
+      containers:
+        - name: job-container
+          image: busybox:1.36
+
+          command:
+            - sh
+            - -c
+            - "echo Hello from Kubernetes Job && sleep 10 && echo Job Completed Successfully"
+
+      restartPolicy: Never
